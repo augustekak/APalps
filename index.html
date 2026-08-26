@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&amp;P — Alps Option</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14241C;
+    --ink-2:#1B2E23;
+    --stone:#F3F1E6;
+    --stone-2:#E7E4D2;
+    --pine:#3B5D50;
+    --gold:#B9902E;
+    --glacier:#4A7A8C;
+    --text:#182620;
+    --text-soft:#4C5C53;
+    --line:rgba(20,36,28,0.14);
+    --stone-line:rgba(243,241,230,0.22);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--stone); color:var(--text); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;} }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:0.02em;}
+  a{color:inherit;}
+  img{display:block; max-width:100%;}
+
+  .hero{ position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; color:var(--stone); overflow:hidden; }
+  .hero-img{
+    position:absolute; inset:0;
+    background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg');
+    background-size:cover; background-position:center 60%;
+    filter:saturate(1.05);
+    animation:heroZoom 22s ease-out forwards;
+  }
+  @keyframes heroZoom{ from{transform:scale(1.08);} to{transform:scale(1);} }
+  .hero-scrim{ position:absolute; inset:0; background: linear-gradient(180deg, rgba(20,36,28,0.15) 0%, rgba(20,36,28,0.4) 45%, rgba(20,36,28,0.93) 100%), linear-gradient(90deg, rgba(20,36,28,0.55) 0%, rgba(20,36,28,0.05) 55%); }
+  .hero-content{ position:relative; padding:6vh 6vw 5vh; max-width:1100px; }
+  .eyebrow{ font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.16em; font-size:12.5px; color:var(--gold); margin:0 0 18px; opacity:0; animation:fadeUp 0.9s ease 0.15s forwards; }
+  .hero h1{ font-size:clamp(48px, 9vw, 118px); font-weight:600; line-height:0.94; margin:0 0 22px; letter-spacing:-0.01em; opacity:0; animation:fadeUp 0.9s ease 0.3s forwards; }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .hero-sub{ font-size:clamp(16px,2vw,20px); max-width:600px; color:var(--stone-2); line-height:1.55; margin:0 0 34px; opacity:0; animation:fadeUp 0.9s ease 0.45s forwards; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--stone-line); opacity:0; animation:fadeUp 0.9s ease 0.6s forwards; }
+  .stat{ padding:18px 34px 4px 0; margin-right:34px; }
+  .stat + .stat{ border-left:1px solid var(--stone-line); padding-left:34px; }
+  .stat .num{ font-family:'Fraunces',serif; font-size:28px; font-weight:500; color:var(--stone); display:block; }
+  .stat .lbl{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); }
+
+  .scroll-cue{ position:absolute; bottom:28px; right:6vw; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--stone-2); letter-spacing:0.14em; text-transform:uppercase; writing-mode:vertical-rl; opacity:0.7; }
+
+  .quick-gallery{ display:grid; grid-template-columns:repeat(5,1fr); gap:2px; background:var(--ink); }
+  .quick-gallery img{ width:100%; height:180px; object-fit:cover; }
+  @media (max-width:760px){
+    .quick-gallery{ grid-template-columns:repeat(3,1fr); }
+    .quick-gallery img{ height:110px; }
+    .quick-gallery img:nth-child(4),
+    .quick-gallery img:nth-child(5){ display:none; }
+  }
+  @media (max-width:480px){
+    .scroll-cue{ display:none; }
+  }
+
+  section{ padding:110px 8vw; position:relative; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-kicker{ font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:var(--pine); margin:0 0 14px; }
+  .section-head h2{ font-size:clamp(30px,4vw,46px); font-weight:500; margin:0 0 18px; line-height:1.08; }
+  .section-head p{ color:var(--text-soft); font-size:16.5px; line-height:1.65; margin:0; }
+
+  .flights{ background:var(--ink); color:var(--stone); }
+  .flights .section-kicker{ color:var(--gold); }
+  .flights .section-head p{ color:var(--stone-2); }
+  .flight-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(243,241,230,0.14); border:1px solid rgba(243,241,230,0.14); }
+  .flight-card{ background:var(--ink); padding:38px 36px; }
+  .flight-card .from{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; }
+  .flight-path{ display:flex; align-items:center; gap:14px; font-family:'Fraunces',serif; font-size:24px; margin-bottom:10px; }
+  .flight-path .arrow{ flex:1; height:1px; background:rgba(243,241,230,0.35); position:relative; min-width:30px; }
+  .flight-path .arrow::after{ content:'✈'; position:absolute; right:-2px; top:-11px; font-size:14px; color:var(--gold); }
+  .flight-card .note{ color:var(--stone-2); font-size:14.5px; line-height:1.6; }
+
+  .route{ background:var(--stone); }
+  .route-line-wrap{ position:relative; }
+  .route-line-wrap::before{ content:''; position:absolute; left:14px; top:10px; bottom:10px; width:2px; background-image:linear-gradient(var(--pine) 60%, rgba(0,0,0,0) 0%); background-position:left; background-size:2px 14px; background-repeat:repeat-y; }
+  .stop{ position:relative; padding-left:56px; margin-bottom:96px; }
+  .stop:last-child{ margin-bottom:0; }
+  .stop-marker{ position:absolute; left:0; top:2px; width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--gold); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500; border:3px solid var(--stone); box-shadow:0 0 0 2px var(--pine); }
+  .stop-top{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+  .stop-top .country{ font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:var(--pine); }
+  .stop-top .dates{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--text-soft); background:var(--stone-2); padding:5px 12px; border-radius:20px; }
+  .stop h3{ font-size:clamp(26px,3.4vw,40px); font-weight:500; margin:0 0 6px; }
+  .stop .meta-row{ display:flex; gap:18px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:12.5px; margin:0 0 22px; }
+  .stop .meta-row .alt{ color:var(--glacier); }
+  .stop .meta-row .temp{ color:var(--gold); }
+
+  .stop-body{ display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:start; }
+  .photo-grid{ display:grid; grid-template-columns:1.3fr 1fr; grid-template-rows:1fr 1fr; gap:10px; height:520px; }
+  .photo-grid .ph-main{ grid-row:1 / span 2; }
+  .photo-grid figure{ margin:0; position:relative; border-radius:4px; overflow:hidden; height:100%; }
+  .photo-grid img{ width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; }
+  .photo-grid figure:hover img{ transform:scale(1.06); }
+  .photo-grid figcaption{ position:absolute; bottom:0; left:0; right:0; padding:10px 12px; background:linear-gradient(0deg, rgba(20,36,28,0.82), transparent); color:var(--stone-2); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; }
+
+  .stop-info p.lede{ font-size:16.5px; line-height:1.7; color:var(--text-soft); margin:0 0 24px; }
+
+  .stay-box{ border:1px solid var(--line); border-radius:6px; padding:18px 20px 20px; margin-bottom:26px; background:rgba(255,255,255,0.4); }
+  .stay-box .stay-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); margin-bottom:6px; }
+  .stay-box .stay-name{ font-family:'Fraunces',serif; font-size:19px; font-weight:500; margin-bottom:4px; }
+  .stay-box .stay-name a{ text-decoration:none; border-bottom:1px solid var(--gold); }
+  .stay-box .stay-meta{ font-size:13.5px; color:var(--text-soft); margin-bottom:14px; }
+  .stay-gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stay-gallery a{ display:block; aspect-ratio:1/1; border-radius:4px; overflow:hidden; }
+  .stay-gallery img{ width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+  .stay-gallery a:hover img{ transform:scale(1.08); }
+  .stay-gallery .placeholder{ display:flex; align-items:center; justify-content:center; background:var(--stone-2); color:var(--text-soft); font-family:'IBM Plex Mono',monospace; font-size:10px; text-align:center; padding:6px; }
+
+  .highlights{ margin:0 0 28px; padding:0; list-style:none; }
+  .highlights li{ position:relative; padding-left:20px; font-size:14.5px; line-height:1.6; margin-bottom:9px; color:var(--text); }
+  .highlights li::before{ content:'—'; position:absolute; left:0; color:var(--pine); }
+
+  .pc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .pc{ padding:16px 18px; border-radius:6px; }
+  .pc.pro{ background:rgba(59,93,80,0.10); border:1px solid rgba(59,93,80,0.28); }
+  .pc.con{ background:rgba(185,144,46,0.10); border:1px solid rgba(185,144,46,0.30); }
+  .pc .pc-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; }
+  .pc.pro .pc-label{ color:var(--pine); }
+  .pc.con .pc-label{ color:var(--gold); }
+  .pc ul{ margin:0; padding-left:16px; font-size:13.5px; line-height:1.55; }
+  .pc li{ margin-bottom:5px; }
+
+  @media (max-width:760px){
+    .stop-body{ grid-template-columns:1fr; }
+    .pc-grid{ grid-template-columns:1fr; }
+    .flight-grid{ grid-template-columns:1fr; }
+    section{ padding:76px 6vw; }
+    .stop{ padding-left:40px; }
+    .photo-grid{ height:auto; grid-template-columns:1fr 1fr; grid-template-rows:180px 180px; }
+    .photo-grid .ph-main{ grid-column:1 / span 2; grid-row:1; height:240px; }
+    .stay-gallery{ grid-template-columns:repeat(3,1fr); }
+    .stat{ padding:14px 20px 4px 0; margin-right:20px; }
+    .stat + .stat{ padding-left:20px; }
+    .stat .num{ font-size:22px; }
+    .hero-content{ padding:6vh 6vw 6vh; }
+  }
+  @media (max-width:480px){
+    .stat{ padding:12px 14px 4px 0; margin-right:14px; }
+    .stat + .stat{ padding-left:14px; }
+    .stat .num{ font-size:19px; }
+    .stat .lbl{ font-size:9.5px; }
+    section{ padding:56px 6vw; }
+    .stop-top .dates{ font-size:11px; padding:4px 10px; }
+    .meta-row{ font-size:11.5px; gap:12px; }
+    .flight-card{ padding:28px 22px; }
+    .logi-grid{ gap:20px; }
+    footer{ padding:64px 6vw 40px; }
+  }
+
+  .banner{ position:relative; height:52vh; overflow:hidden; }
+  .banner img{ width:100%; height:100%; object-fit:cover; }
+  .banner .banner-scrim{ position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,36,28,0.8), rgba(20,36,28,0.05) 55%); }
+  .banner .banner-cap{ position:absolute; bottom:26px; left:8vw; right:8vw; color:var(--stone); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px; }
+  .banner .banner-cap .big{ font-family:'Fraunces',serif; font-size:clamp(22px,3vw,34px); letter-spacing:0; font-style:italic; color:var(--gold); }
+
+  .verdict{ background:var(--ink); color:var(--stone); }
+  .verdict .section-kicker{ color:var(--gold); }
+  .verdict-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(243,241,230,0.15); border:1px solid rgba(243,241,230,0.15); margin-top:10px; }
+  .verdict-col{ background:var(--ink-2); padding:32px 34px; }
+  .verdict-col h4{ font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.12em; margin:0 0 18px; }
+  .verdict-col.pro h4{ color:#8FC7B0; }
+  .verdict-col.con h4{ color:var(--gold); }
+  .verdict-col ul{ margin:0; padding-left:18px; font-size:14.5px; line-height:1.7; color:var(--stone-2); }
+  .verdict-col li{ margin-bottom:10px; }
+  @media (max-width:760px){ .verdict-grid{ grid-template-columns:1fr; } }
+
+  .logi-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
+  .logi-card{ border-top:2px solid var(--pine); padding-top:18px; }
+  .logi-card .n{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold); margin-bottom:10px; }
+  .logi-card h4{ font-family:'Fraunces',serif; font-weight:500; font-size:18px; margin:0 0 10px; }
+  .logi-card p{ font-size:13.5px; line-height:1.6; color:var(--text-soft); margin:0; }
+  @media (max-width:900px){ .logi-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .logi-grid{ grid-template-columns:1fr; } }
+
+  footer{ background:var(--ink); color:var(--stone); padding:90px 8vw 50px; text-align:center; }
+  footer h2{ font-size:clamp(30px,5vw,54px); font-weight:500; margin:0 0 18px; }
+  footer h2 em{ color:var(--gold); font-style:italic; }
+  footer p{ color:var(--stone-2); max-width:480px; margin:0 auto 40px; line-height:1.6; }
+  .approve-row{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:70px; }
+  .btn{ font-family:'IBM Plex Mono',monospace; font-size:13px; text-transform:uppercase; letter-spacing:0.08em; padding:15px 30px; border-radius:30px; cursor:default; }
+  .btn-primary{ background:var(--gold); color:var(--ink); }
+  .btn-ghost{ border:1px solid rgba(243,241,230,0.4); color:var(--stone); }
+  .foot-meta{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:rgba(243,241,230,0.45); border-top:1px solid rgba(243,241,230,0.14); padding-top:26px; letter-spacing:0.04em; }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Trip proposal · pending approval</p>
+      <h1>A&amp;P<br><em>Alps</em> option</h1>
+      <p class="hero-sub">Vineyard shores on Lake Geneva, the best infinity-pool view in Switzerland, Austria's warmest glacier lakes, and the jagged limestone spires of the Dolomites — three countries, one continuous climb through the Alps.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="num">~16</span><span class="lbl">Nights (suggested)</span></div>
+        <div class="stat"><span class="num">03</span><span class="lbl">Countries</span></div>
+        <div class="stat"><span class="num">375–1,537m</span><span class="lbl">Elevation range</span></div>
+        <div class="stat"><span class="num">18–27°C</span><span class="lbl">Typical daytime range</span></div>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll for the route ↓</div>
+  </div>
+
+  <div class="quick-gallery">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lavaux_Switzerland.jpg" alt="Lavaux vineyard terraces, Lake Geneva">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Lake_Lucerne_2018_P01.jpg" alt="Lake Lucerne aerial">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fuschlsee_-_Osts%C3%BCdostansicht.JPG" alt="Fuschlsee, Austria">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_di_Braies_South_Tyrol_6.jpg" alt="Lago di Braies, Dolomites">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tramonto_Tre_cime_di_Lavaredo.jpg" alt="Tre Cime di Lavaredo at sunset">
+  </div>
+
+  <section class="flights">
+    <div class="section-head">
+      <p class="section-kicker">Getting there</p>
+      <h2>Fly into the vineyards, out through the Dolomites</h2>
+      <p>Geneva is the natural starting point — flat, mild, and easy — before the route climbs steadily east and then south into Italy.</p>
+    </div>
+    <div class="flight-grid">
+      <div class="flight-card">
+        <div class="from">Traveler — A</div>
+        <div class="flight-path">Austin <span class="arrow"></span> Geneva</div>
+        <div class="note">Long-haul with a connection via a major European hub. Geneva has excellent onward connections either way.</div>
+      </div>
+      <div class="flight-card">
+        <div class="from">Traveler — P</div>
+        <div class="flight-path">Athens <span class="arrow"></span> Geneva</div>
+        <div class="note">Direct or one-stop, a short and easy leg. Coordinate arrival so the rental car pickup happens once, together.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="route">
+    <div class="section-head">
+      <p class="section-kicker">The route</p>
+      <h2>Four stops, three countries, climbing the whole way</h2>
+      <p>From lake-level vineyards to a mountaintop infinity pool to Austria's warmest glacial lakes to the jagged Dolomites — one continuous drive, no backtracking.</p>
+    </div>
+
+    <div class="route-line-wrap">
+
+      <!-- STOP 1 -->
+      <div class="stop">
+        <div class="stop-marker">01</div>
+        <div class="stop-top">
+          <span class="country">Switzerland · Lake Geneva</span>
+          <span class="dates mono">Suggested: 4 nights</span>
+        </div>
+        <h3>Lavaux &amp; Vevey</h3>
+        <div class="meta-row">
+          <span class="alt">~375m elevation</span>
+          <span class="temp">Summer days 24–27°C · lake ~22–24°C</span>
+        </div>
+        <div class="stop-body">
+          <div class="photo-grid">
+            <figure class="ph-main">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lavaux_Switzerland.jpg" alt="Lavaux vineyard terraces above Lake Geneva">
+              <figcaption>Lavaux vineyard terraces</figcaption>
+            </figure>
+            <figure>
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Castle_of_Chillon_N.jpg" alt="Chillon Castle on Lake Geneva">
+              <figcaption>Chillon Castle</figcaption>
+            </figure>
+            <figure>
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Villette_(Lavaux),_Suisse_et_lac_L%C3%A9man.jpg" alt="Villette village in the Lavaux vineyards">
+              <figcaption>Villette, Lavaux</figcaption>
+            </figure>
+          </div>
+          <div class="stop-info">
+            <p class="lede">A gentle, warm opener: UNESCO-listed vineyard terraces cascading down to the lake, a medieval island castle, and a Belle Époque paddle-steamer culture that still runs on schedule. The mildest stop on the trip.</p>
+            <div class="stay-box">
+              <div class="stay-label">Accommodation</div>
+              <div class="stay-name">To be selected</div>
+              <div class="stay-meta">A lakeview villa or 5-star property in Vevey / above Lavaux — not yet booked</div>
+              <div class="stay-gallery">
+                <div class="placeholder">Photo<br>pending</div>
+                <div class="placeholder">Photo<br>pending</div>
+                <div class="placeholder">Photo<br>pending</div>
+              </div>
+            </div>
+            <ul class="highlights">
+              <li>Cycle or ride the "Train des Vignes" through the terraces</li>
+              <li>Chillon Castle, right on the water</li>
+              <li>Belle Époque paddle-steamer across the lake</li>
+            </ul>
+            <div class="pc-grid">
+              <div class="pc pro">
+                <div class="pc-label">Pros</div>
+                <ul><li>Easiest, flattest, warmest introduction to the trip</li><li>UNESCO scenery + wine culture</li><li>Excellent wifi, very work-friendly</li></ul>
+              </div>
+              <div class="pc con">
+                <div class="pc-label">Cons</div>
+                <ul><li>Least dramatic "mountain" moment of the four stops</li><li>Warm-mild rather than genuinely Alpine</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 2 -->
+      <div class="stop">
+        <div class="stop-marker">02</div>
+        <div class="stop-top">
+          <span class="country">Switzerland · Lake Lucerne</span>
+          <span class="dates mono">Suggested: 4 nights</span>
+        </div>
+        <h3>Bürgenstock</h3>
+        <div class="meta-row">
+          <span class="alt">~914–1,132m elevation</span>
+          <span class="temp">Summer days 20–25°C · pool heated to 34°C</span>
+        </div>
+        <div class="stop-body">
+          <div class="photo-grid">
+            <figure class="ph-main">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Lake_Lucerne_2018_P01.jpg" alt="Aerial view of Lake Lucerne">
+              <figcaption>Lake Lucerne</figcaption>
+            </figure>
+            <figure>
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Lake_Lucerne_2018_P02.jpg" alt="Lake Lucerne shoreline and mountains">
+              <figcaption>Lake Lucerne shoreline</figcaption>
+            </figure>
+            <figure>
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Luzern_B%C3%BCrgenstock_Hammetschwand_lift.jpg" alt="Hammetschwand Lift on the Burgenstock cliff face">
+              <figcaption>Hammetschwand Lift</figcaption>
+            </figure>
+          </div>
+          <div class="stop-info">
+            <p class="lede">A ~3hr drive east to the ridge above Lake Lucerne — genuinely one of the most photographed views in Europe: an alpine peak with the lake stretching to the horizon below, and a pool warm enough to sit in all day regardless of the air temperature.</p>
+            <div class="stay-box">
+              <div class="stay-label">Accommodation</div>
+              <div class="stay-name">Hotel Villa Honegg</div>
+              <div class="stay-meta">5-star boutique · 25 rooms · 34°C heated infinity pool over the lake</div>
+              <div class="stay-gallery">
+                <a href="https://villa-honegg.ch/en/" target="_blank" rel="noopener"><img src="https://villa-honegg.ch/static/images/Hotel-Villa-Honegg.62c28e2140ff.jpg" alt="Hotel Villa Honegg exterior"></a>
+                <a href="https://villa-honegg.ch/en/spa/" target="_blank" rel="noopener"><img src="https://villa-honegg.ch/media/content/text_image/Villa_Honegg_Pool_2017_DSC3279_PRINT_RGB_2v28En5.jpg.1150x0_q85.jpg" alt="Villa Honegg infinity pool"></a>
+                <a href="https://villa-honegg.ch/en/spa/" target="_blank" rel="noopener"><img src="https://villa-honegg.ch/media/content/text_image/hotel-villa-honegg_sauna-2026_0DEAFeo.jpg.1150x0_q85.jpg" alt="Villa Honegg spa interior"></a>
+              </div>
+            </div>
+            <ul class="highlights">
+              <li>Hammetschwand Lift — Europe's highest outdoor elevator, plus the Felsenweg cliff walk</li>
+              <li>E-biking the ridge trails above the lake</li>
+              <li>Boat across to Lucerne's Old Town for dinner</li>
+            </ul>
+            <div class="pc-grid">
+              <div class="pc pro">
+                <div class="pc-label">Pros</div>
+                <ul><li>The single most iconic view of the whole trip</li><li>Genuinely 5-star, small and private</li><li>Pool stays 34°C regardless of weather</li></ul>
+              </div>
+              <div class="pc con">
+                <div class="pc-label">Cons</div>
+                <ul><li>Only 25 rooms — books out early, premium pricing</li><li>Lake water itself is cooler, ~19–21°C, more refreshing than warm-swim</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 3 -->
+      <div class="stop">
+        <div class="stop-marker">03</div>
+        <div class="stop-top">
+          <span class="country">Austria · Salzkammergut</span>
+          <span class="dates mono">Suggested: 4 nights</span>
+        </div>
+        <h3>Fuschlsee &amp; Wolfgangsee</h3>
+        <div class="meta-row">
+          <span class="alt">~660m elevation</span>
+          <span class="temp">Summer days 22–26°C · lake water 22–25°C</span>
+        </div>
+        <div class="stop-body">
+          <div class="photo-grid">
+            <figure class="ph-main">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fuschlsee_-_Osts%C3%BCdostansicht.JPG" alt="Fuschlsee lake surrounded by mountains">
+              <figcaption>Fuschlsee</figcaption>
+            </figure>
+            <figure>
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_image_of_the_Wolfgangsee_(view_from_the_southeast).jpg" alt="Wolfgangsee from above">
+              <figcaption>Wolfgangsee</figcaption>
+            </figure>
+            <figure>
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Schafbergbahn_Train_at_Summit_of_Schafberg.jpeg" alt="Schafbergbahn cogwheel train at the summit">
+              <figcaption>Schafbergbahn summit</figcaption>
+            </figure>
+          </div>
+          <div class="stop-info">
+            <p class="lede">Roughly 4hrs east toward Salzburg, trading granite drama for turquoise glacial lakes ringed by green peaks — genuinely the warmest, most swimmable water of the whole trip by July and August.</p>
+            <div class="stay-box">
+              <div class="stay-label">Accommodation</div>
+              <div class="stay-name">Rosewood Schloss Fuschl</div>
+              <div class="stay-meta">15th-century castle-hotel on the lake · once a royal hunting lodge, now 5-star Rosewood</div>
+              <div class="stay-gallery">
+                <a href="https://www.rosewoodhotels.com/en/schloss-fuschl-salzburg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fuschlschloss01.jpg" alt="Schloss Fuschl castle exterior"></a>
+                <a href="https://www.rosewoodhotels.com/en/schloss-fuschl-salzburg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/E-Bike,_Schloss_Fuschl_Resort_%26_Spa.jpeg" alt="E-biking at Schloss Fuschl Resort & Spa"></a>
+                <div class="placeholder">Photo<br>pending</div>
+              </div>
+            </div>
+            <ul class="highlights">
+              <li>Schafbergbahn cogwheel railway to a 360° lake-and-Alps panorama</li>
+              <li>Swimming and paddleboarding on Fuschlsee or Wolfgangsee</li>
+              <li>Paragliding over the lake; a hot-air balloon ride is also offered by the hotel</li>
+            </ul>
+            <div class="pc-grid">
+              <div class="pc pro">
+                <div class="pc-label">Pros</div>
+                <ul><li>Warmest, most swimmable water of the whole trip</li><li>Fairytale castle, more space than the Lucerne stop</li><li>Salzburg 20–25 min away for a city day</li></ul>
+              </div>
+              <div class="pc con">
+                <div class="pc-label">Cons</div>
+                <ul><li>Nearby Hallstatt gets very crowded in peak season</li><li>Farther from the Dolomites leg — most driving of any single day</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 4 -->
+      <div class="stop">
+        <div class="stop-marker">04</div>
+        <div class="stop-top">
+          <span class="country">Italy · Dolomites</span>
+          <span class="dates mono">Suggested: 4 nights</span>
+        </div>
+        <h3>San Cassiano, Alta Badia</h3>
+        <div class="meta-row">
+          <span class="alt">~1,537m elevation</span>
+          <span class="temp">Summer days 18–23°C · nights can drop to 8–12°C</span>
+        </div>
+        <div class="stop-body">
+          <div class="photo-grid">
+            <figure class="ph-main">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg" alt="Tre Cime di Lavaredo peaks in the Dolomites">
+              <figcaption>Tre Cime di Lavaredo</figcaption>
+            </figure>
+            <figure>
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_di_Braies_South_Tyrol_6.jpg" alt="Lago di Braies, a turquoise alpine lake">
+              <figcaption>Lago di Braies</figcaption>
+            </figure>
+            <figure>
+              <img src="https://www.aman.com/sites/default/files/styles/central_carousel_small/public/2026-04/Aman-Rosa-Alpina--Italy---Experience--Sunrise-Hike--1-.webp" alt="Sunrise hike near Aman Rosa Alpina">
+              <figcaption>Sunrise hike, Alta Badia</figcaption>
+            </figure>
+          </div>
+          <div class="stop-info">
+            <p class="lede">The final leg — south over the Alps into Italy's South Tyrol — trades lake country for the jagged limestone spires of the Dolomites, the coolest and highest stop on the trip. Days are pleasant, evenings genuinely cool; bring a layer.</p>
+            <div class="stay-box">
+              <div class="stay-label">Accommodation</div>
+              <div class="stay-name">Aman Rosa Alpina</div>
+              <div class="stay-meta">5-star Aman · 51 rooms · recently reopened after a full renovation, three pools</div>
+              <div class="stay-gallery">
+                <a href="https://www.aman.com/resorts/aman-rosa-alpina" target="_blank" rel="noopener"><img src="https://www.aman.com/sites/default/files/styles/full_size_small/public/2026-04/Aman-Rosa-Alpina--Italy---Property-Exterior.webp" alt="Aman Rosa Alpina exterior"></a>
+                <a href="https://www.aman.com/resorts/aman-rosa-alpina" target="_blank" rel="noopener"><img src="https://www.aman.com/sites/default/files/styles/central_carousel_small/public/2026-04/Aman-Rosa-Alpina--Italy---Wellness--Outdoor-Pool-3_0.webp" alt="Aman Rosa Alpina outdoor pool at sunset"></a>
+                <a href="https://www.aman.com/resorts/aman-rosa-alpina" target="_blank" rel="noopener"><img src="https://www.aman.com/sites/default/files/styles/central_carousel_small/public/2026-04/Aman-Rosa-Alpina--Italy---Experience--Mountain-Biking-3.webp" alt="Mountain biking near Aman Rosa Alpina"></a>
+              </div>
+            </div>
+            <ul class="highlights">
+              <li>Hike or picnic at Tre Cime di Lavaredo, the region's signature panorama</li>
+              <li>Swim (briefly — it's glacial) at Lago di Braies</li>
+              <li>Mountain biking and guided sunrise hikes straight from the hotel</li>
+              <li>Drive the Passo Giau or Passo Falzarego for dramatic mountain-pass views</li>
+            </ul>
+            <div class="pc-grid">
+              <div class="pc pro">
+                <div class="pc-label">Pros</div>
+                <ul><li>The most dramatic peaks of the whole trip — genuinely jagged, not rolling</li><li>Coolest stop, a relief if the lake legs run hot</li><li>Aman-level service and three pools including heated outdoor</li></ul>
+              </div>
+              <div class="pc con">
+                <div class="pc-label">Cons</div>
+                <ul><li>Coolest nights of the trip — pack layers</li><li>Farthest from a major airport (~2.5hrs to Venice)</li><li>Most expensive stay of the four</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lago di Braies banner -->
+  <div class="banner">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_di_Braies_in_agosto_01.JPG" alt="Lago di Braies turquoise lake in August">
+    <div class="banner-scrim"></div>
+    <div class="banner-cap">
+      <span class="big">Lago di Braies</span>
+      <span>Glacial water, ~10–14°C even in August — bracing, not a warm swim</span>
+    </div>
+  </div>
+
+  <section class="verdict">
+    <div class="section-head">
+      <p class="section-kicker">The trip, overall</p>
+      <h2>Why this route, and where it asks more of you</h2>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-col pro">
+        <h4>In favor</h4>
+        <ul>
+          <li>The widest variety of any option built so far — mild vineyard shore, alpine ridge, warm glacial lakes, and jagged high-altitude peaks</li>
+          <li>Every stop is 5-star or better, with Villa Honegg, Schloss Fuschl, and Aman Rosa Alpina all confirmed</li>
+          <li>Genuine temperature range built in — warm lake swimming in the Salzkammergut, cool relief in the Dolomites</li>
+          <li>Excellent wifi at every stop — the most work-friendly option built so far</li>
+          <li>No repeated countries — Switzerland, Austria, and Italy all distinct in feel</li>
+        </ul>
+      </div>
+      <div class="verdict-col con">
+        <h4>Worth weighing</h4>
+        <ul>
+          <li>No sea at all — this is the most "mountains only" of the options so far</li>
+          <li>Villa Honegg's 25 rooms and Aman's popularity mean early booking is essential</li>
+          <li>Geneva accommodation still needs to be selected</li>
+          <li>Longest total driving of any option — four legs instead of three</li>
+          <li>Likely the most expensive option built so far</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">Logistics</p>
+      <h2>The practical bits</h2>
+    </div>
+    <div class="logi-grid">
+      <div class="logi-card">
+        <div class="n mono">01</div>
+        <h4>Rental car</h4>
+        <p>One car for the whole loop. Geneva → Bürgenstock ~3hrs, Bürgenstock → Fuschlsee ~4hrs, Fuschlsee → San Cassiano ~3hrs, all on excellent motorways.</p>
+      </div>
+      <div class="logi-card">
+        <div class="n mono">02</div>
+        <h4>Work days</h4>
+        <p>Strong, reliable wifi at all four stops. Move on weekends to keep work days undisturbed.</p>
+      </div>
+      <div class="logi-card">
+        <div class="n mono">03</div>
+        <h4>What to pack</h4>
+        <p>Daytime temperatures run 18–27°C across the trip, cooling steadily with altitude — swimwear for the lakes, a warm layer for Dolomites evenings.</p>
+      </div>
+      <div class="logi-card">
+        <div class="n mono">04</div>
+        <h4>Getting home</h4>
+        <p>Depart from Venice Marco Polo (~2.5hrs from San Cassiano), or Innsbruck (~2hrs) for a shorter transfer.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Approve for <em>booking</em>?</h2>
+    <p>Lucerne, Salzkammergut, and the Dolomites hotels are identified — Geneva accommodation and exact dates are the two open items once this route gets a green light.</p>
+    <div class="approve-row">
+      <div class="btn btn-primary">✓ Approved — let's book it</div>
+      <div class="btn btn-ghost">Revisit a stop first</div>
+    </div>
+    <div class="foot-meta">A&amp;P · Alps option · prepared for review · ~16 nights / 3 countries / 1 car</div>
+  </footer>
+
+</body>
+</html>
